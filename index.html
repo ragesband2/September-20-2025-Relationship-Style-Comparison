@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Comparison Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .tab-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .tab-button {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            margin: 0 5px;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-button.active {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        .tab-button:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .table-container {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        th {
+            background: rgba(255,255,255,0.05);
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .clickable-cell {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clickable-cell::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
+        }
+
+        .clickable-cell.clicked::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .image-cell img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: all 0.5s ease;
+        }
+
+        .text-cell {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Animation classes */
+        .hue-shift {
+            animation: hueShift 2s ease infinite alternate;
+        }
+
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px rgba(255,255,255,0.5); }
+            to { box-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 30px rgba(255,255,255,0.6); }
+        }
+
+        .color-change {
+            animation: colorChange 2s ease infinite;
+        }
+
+        @keyframes colorChange {
+            0% { color: white; }
+            25% { color: #ff6b6b; }
+            50% { color: #4ecdc4; }
+            75% { color: #45b7d8; }
+            100% { color: #f9ca24; }
+        }
+
+        .audio-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .audio-indicator.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .tab-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-button {
+                margin: 5px 0;
+                width: 80%;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relationship Style Comparison</h1>
+        
+        <div class="tab-container">
+            <button class="tab-button active" onclick="showTab('monogamy')">Monogamy Era</button>
+            <button class="tab-button" onclick="showTab('open')">Open Relationship</button>
+            <button class="tab-button" onclick="showTab('poly')">Polyamory</button>
+            <button class="tab-button" onclick="showTab('bigamy')">Bigamy Era</button>
+        </div>
+
+        <div id="monogamy" class="table-container tab-content">
+            <h2>Why Monogamy Isn't For Me</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Reason</th>
+                        <th>Visual Representation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="clickable-cell text-cell">Ex Breakup Pain</td>
+                        <td class="clickable-cell text-cell">Constant heartbreak when relationships end</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/ex-breakup/400/200.jpg" alt="Broken Heart"></td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Limited Options</td>
+                        <td class="clickable-cell text-cell">Stuck with one partner even if unhappy</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/limited-options/400/200.jpg" alt="Caged Bird"></td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Jealousy Issues</td>
+                        <td class="clickable-cell text-cell">Constant fear of infidelity and betrayal</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/jealousy/400/200.jpg" alt="Angry Face"></td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Time Constraints</td>
+                        <td class="clickable-cell text-cell">Can't maintain other meaningful connections</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/time-constraints/400/200.jpg" alt="Busy Schedule"></td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Emotional Drain</td>
+                        <td class="clickable-cell text-cell">All eggs in one basket - high risk</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/emotional-drain/400/200.jpg" alt="Tired Person"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="open" class="table-container tab-content" style="display:none;">
+            <h2>Benefits of Open Relationships</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Benefit</th>
+                        <th>Description</th>
+                        <th>Visual Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="clickable-cell text-cell">Multiple Connections</td>
+                        <td class="clickable-cell text-cell">Maintain several loving relationships simultaneously</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/multiple-connections/400/200.jpg" alt="Network of Hearts"></td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Reduced Pressure</td>
+                        <td class="clickable-cell text-cell">No single point of failure in romantic life</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/reduced-pressure/400/200.jpg" alt="Balanced Scale"></td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Authenticity</td>
+                        <td class="clickable-cell text-cell">Honest communication about desires and needs</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/authenticity/400/200.jpg" alt="Transparent Glass"></td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Personal Growth</td>
+                        <td class="clickable-cell text-cell">Learn from different perspectives and experiences</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/personal-growth/400/200.jpg" alt="Growing Plant"></td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Shared Love</td>
+                        <td class="clickable-cell text-cell">Love isn't finite - can be shared abundantly</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/shared-love/400/200.jpg" alt="Flowing Waterfall"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="poly" class="table-container tab-content" style="display:none;">
+            <h2>Polyamory Philosophy</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Principle</th>
+                        <th>Explanation</th>
+                        <th>Visual Metaphor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="clickable-cell text-cell">Consent & Communication</td>
+                        <td class="clickable-cell text-cell">Everything based on mutual agreement and transparency</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/consent/400/200.jpg" alt="Handshake Agreement"></td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Compersion</td>
+                        <td class="clickable-cell text-cell">Finding joy in partners' happiness with others</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/compersion/400/200.jpg" alt="Smiling Faces"></td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Individual Autonomy</td>
+                        <td class="clickable-cell text-cell">Each person maintains their own identity and choices</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/autonomy/400/200.jpg" alt="Unique Puzzle Pieces"></td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Expanded Capacity</td>
+                        <td class="clickable-cell text-cell">Ability to love multiple people without diminishing love</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/capacity/400/200.jpg" alt="Expanding Circle"></td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Community Support</td>
+                        <td class="clickable-cell text-cell">Built-in support network of multiple loved ones</td>
+                        <td class="clickable-cell image-cell"><img src="https://picsum.photos/seed/community/400/200.jpg" alt="Supportive Group"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="bigamy" class="table-container tab-content" style="display:none;">
+            <h2>The Bigamy Perspective</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Traditional View</th>
+                        <th>Modern Interpretation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="clickable-cell text-cell">Legal Status</td>
+                        <td class="clickable-cell text-cell">Illegal in most jurisdictions</td>
+                        <td class="clickable-cell text-cell">Focus on ethical non-monogamy rather than legality</td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Commitment</td>
+                        <td class="clickable-cell text-cell">Seen as deceptive or fraudulent</td>
+                        <td class="clickable-cell text-cell">Full transparency with all involved parties</td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Emotional Capacity</td>
+                        <td class="clickable-cell text-cell">Assumed impossible to love multiple equally</td>
+                        <td class="clickable-cell text-cell">Recognizes diverse forms of loving connection</td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Social Acceptance</td>
+                        <td class="clickable-cell text-cell">Generally stigmatized and condemned</td>
+                        <td class="clickable-cell text-cell">Growing acceptance in alternative communities</td>
+                    </tr>
+                    <tr>
+                        <td class="clickable-cell text-cell">Relationship Health</td>
+                        <td class="clickable-cell text-cell">Often associated with dysfunction</td>
+                        <td class="clickable-cell text-cell">Can be healthy with proper communication structures</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="audio-indicator" id="audioIndicator">
+        <span>🔊 Voice Narration Active</span>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        function showTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            contents.forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).style.display = 'block';
+            event.target.classList.add('active');
+        }
+
+        // Cell click handler with effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const clickableCells = document.querySelectorAll('.clickable-cell');
+            
+            clickableCells.forEach(cell => {
+                cell.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    
+                    // Add clicked class for animation
+                    cell.classList.add('clicked');
+                    
+                    // Apply visual effects sequentially
+                    await applyEffects(cell);
+                    
+                    // Play voice narration
+                    playVoiceNarration(cell.textContent.trim());
+                    
+                    // Reset after animation completes
+                    setTimeout(() => {
+                        cell.classList.remove('clicked', 'hue-shift', 'glow-effect', 'color-change');
+                    }, 2500);
+                });
+            });
+        });
+
+        // Visual effects application
+        async function applyEffects(element) {
+            return new Promise(resolve => {
+                // Sequential effect application
+                setTimeout(() => {
+                    element.classList.add('hue-shift');
+                }, 500);
+                
+                setTimeout(() => {
+                    element.classList.remove('hue-shift');
+                    element.classList.add('glow-effect');
+                }, 1000);
+                
+                setTimeout(() => {
+                    element.classList.remove('glow-effect');
+                    element.classList.add('color-change');
+                }, 1500);
+                
+                setTimeout(() => {
+                    resolve();
+                }, 2000);
+            });
+        }
+
+        // Simple voice synthesis (using Web Speech API)
+        function playVoiceNarration(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.8;
+                utterance.pitch = 1.2;
+                utterance.volume = 0.8;
+                
+                // Show audio indicator
+                const indicator = document.getElementById('audioIndicator');
+                indicator.classList.add('show');
+                
+                speechSynthesis.speak(utterance);
+                
+                utterance.onend = () => {
+                    setTimeout(() => {
+                        indicator.classList.remove('show');
+                    }, 1000);
+                };
+            } else {
+                console.log("Speech synthesis not supported");
+            }
+        }
+
+        // Initialize first tab
+        document.addEventListener('DOMContentLoaded', () => {
+            showTab('monogamy');
+        });
+    </script>
+</body>
+</html>
